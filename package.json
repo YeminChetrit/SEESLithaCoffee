@@ -1,0 +1,45 @@
+{
+  "name": "sees-litha-coffee-loader",
+  "version": "1.0.1",
+  "description": "Un loader en fenêtre modale : une machine Litha Espresso remplit un verre de café pendant votre chargement. Web Component sans dépendance.",
+  "keywords": [
+    "loader",
+    "spinner",
+    "coffee",
+    "café",
+    "web-component",
+    "custom-element",
+    "litha-espresso",
+    "nuit-de-l-info"
+  ],
+  "author": "SEES",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./react": "./src/react.js"
+  },
+  "sideEffects": [
+    "./src/index.js",
+    "./src/react.js"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "npx serve ."
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,200 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litha Coffee Loader — Faites couler le café, pas les performances</title>
+<meta name="description" content="Un loader en fenêtre modale : une machine Litha Espresso remplit un verre de café. Web Component sans dépendance, paquet npm.">
+<style>
+  :root{--vert:#005f33;--vert-fonce:#003d21;--creme:#fbf6ec;--cafe:#2b1b10;--glow:#34e3a4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--creme);color:var(--cafe);font:17px/1.55 Georgia,"Times New Roman",serif}
+  a{color:var(--vert)}
+  .wrap{width:min(100% - 2rem,64rem);margin-inline:auto}
+  header{background:var(--vert);color:#fff;padding:3rem 0 3.5rem}
+  header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center}
+  h1{margin:0 0 .6rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;font-weight:400;font-style:italic}
+  header p{margin:0 0 1.2rem;max-width:34rem;font-family:system-ui,sans-serif;font-size:1.05rem}
+  .btn{display:inline-block;padding:.7rem 1.2rem;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn--plein{background:#fff;color:var(--vert);border-color:#fff}
+  .btn--plein:hover{background:var(--creme)}
+  .btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+  main .btn{color:var(--vert)}
+  main .btn--plein{background:var(--vert);color:#fff;border-color:var(--vert)}
+  main .btn--plein:hover{background:var(--vert-fonce)}
+  main .btn:hover{background:rgba(0,95,51,.1)}
+  main .btn--plein:hover{color:#fff}
+  .tasse{justify-self:center;width:min(100%,15rem);padding:1.2rem;border-radius:50%;aspect-ratio:1;background:#fff;display:grid;place-items:center;text-align:center;color:var(--vert);font-style:italic;font-size:2.3rem;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+  .tasse small{display:block;font:700 .65rem/1.2 system-ui,sans-serif;font-style:normal;letter-spacing:.04em}
+  section{padding:2.6rem 0;border-bottom:1px solid rgba(43,27,16,.15)}
+  h2{margin:0 0 1rem;font-size:1.7rem;line-height:1.2}
+  .labo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}
+  fieldset{margin:0 0 1rem;padding:.8rem 1rem 1rem;border:1px solid rgba(43,27,16,.3);border-radius:10px;font-family:system-ui,sans-serif;font-size:.95rem}
+  legend{padding:0 .4rem;font-weight:700}
+  label{display:block;margin:.5rem 0 .2rem}
+  select,textarea,input[type=text]{width:100%;padding:.5rem;border:1px solid rgba(43,27,16,.45);border-radius:6px;background:#fff;font:inherit}
+  input[type=range]{width:100%;accent-color:var(--vert)}
+  input[type=color]{width:3rem;height:2.2rem;padding:0;border:1px solid rgba(43,27,16,.45);border-radius:6px;background:#fff}
+  .ligne{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .ligne label{margin:0;display:flex;gap:.5rem;align-items:center}
+  .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  pre{margin:0;padding:1rem;overflow:auto;border-radius:10px;background:#1c1510;color:#f3e9d8;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+  .tabs{display:grid;gap:1rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{padding:2rem 0 3rem;font-family:system-ui,sans-serif;font-size:.9rem}
+  @media (max-width:760px){header .wrap,.labo{grid-template-columns:1fr}.tasse{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Faites couler le café, pas les performances.</h1>
+      <p>Litha Coffee Loader transforme l’attente en pause-café : une machine Litha Espresso remplit un verre pendant que votre application charge. Un Web Component de moins de 10&nbsp;Ko, sans dépendance, qui fonctionne partout.</p>
+      <div class="actions">
+        <button class="btn btn--plein" id="hero-go" type="button">Lancer un café</button>
+        <a class="btn" href="#installation">Installer</a>
+      </div>
+    </div>
+    <div class="tasse" aria-hidden="true">Litha<small>ESPRESSO<br>MADE WITH RESPECT</small></div>
+  </div>
+</header>
+
+<main>
+<section aria-labelledby="t-labo">
+  <div class="wrap">
+    <h2 id="t-labo">Essayez-le</h2>
+    <div class="labo">
+      <div>
+        <div class="actions">
+          <button class="btn btn--plein" id="go-indet" type="button">Durée indéterminée (6 s)</button>
+          <button class="btn" id="go-reel" type="button">Progression réelle</button>
+          <button class="btn" id="go-manuel" type="button">Piloter à la main</button>
+        </div>
+        <fieldset>
+          <legend>Progression manuelle</legend>
+          <label for="slider">Valeur envoyée à <code>setProgress()</code> : <output id="val">0</output>&nbsp;%</label>
+          <input id="slider" type="range" min="0" max="100" value="0" disabled>
+          <div class="actions" style="margin:.8rem 0 0"><button class="btn" id="stop" type="button">stop()</button></div>
+        </fieldset>
+        <p id="note" style="font-family:system-ui,sans-serif;font-size:.9rem;margin:0">Astuce : Échap ferme la fenêtre dans cette démo (option <code>dismissible</code>).</p>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Personnalisation</legend>
+          <label for="drink">Boisson</label>
+          <select id="drink"><option value="espresso">Espresso</option><option value="long">Café long</option><option value="cappuccino">Cappuccino</option></select>
+          <div class="ligne" style="margin-top:.8rem">
+            <label for="green">Vert machine <input id="green" type="color" value="#005f33"></label>
+            <label for="glow">Liseré écran <input id="glow" type="color" value="#34e3a4"></label>
+          </div>
+          <label for="msgs">Messages (un par ligne, vide = messages par défaut)</label>
+          <textarea id="msgs" rows="3" placeholder="Mouture des grains en cours…"></textarea>
+          <div class="ligne" style="margin-top:.8rem">
+            <label for="sound"><input id="sound" type="checkbox"> Ambiance sonore (désactivée par défaut)</label>
+          </div>
+        </fieldset>
+        <pre id="code" aria-label="Code correspondant"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="installation" aria-labelledby="t-install">
+  <div class="wrap">
+    <h2 id="t-install">Installation et utilisation</h2>
+    <div class="tabs">
+      <pre>npm install sees-litha-coffee-loader</pre>
+      <pre>import { LithaCoffeeLoader } from 'sees-litha-coffee-loader';
+
+const loader = new LithaCoffeeLoader({ drink: 'cappuccino' });
+
+loader.start();            // durée indéterminée
+loader.setProgress(42);    // progression réelle, de 0 à 100
+await loader.stop();       // le café est prêt, la fenêtre disparaît</pre>
+      <pre>// Avec une promesse
+const data = await LithaCoffeeLoader.track(fetch('/api/musee').then(r => r.json()));</pre>
+      <pre>&lt;!-- Sans bundler --&gt;
+&lt;script type="module"&gt;
+  import { LithaCoffeeLoader } from 'https://unpkg.com/sees-litha-coffee-loader';
+  new LithaCoffeeLoader().start();
+&lt;/script&gt;</pre>
+      <pre>// React
+import { CoffeeLoader } from 'sees-litha-coffee-loader/react';
+&lt;CoffeeLoader active={loading} progress={percent} drink="long" /&gt;</pre>
+    </div>
+    <p>La documentation complète (options, méthodes, événements, variables CSS, accessibilité) est dans le <a href="../README.md">README</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Réalisé par l’équipe <strong>SEES</strong> pour la 20<sup>e</sup> Nuit de l’Info, défi Litha Espresso Chartres. Le logo et la machine Litha Espresso appartiennent à leurs propriétaires.</div>
+</footer>
+
+<script type="module">
+import { LithaCoffeeLoader } from '../src/index.js';
+
+const $ = (id) => document.getElementById(id);
+const DEFAULT_GREEN = '#005f33', DEFAULT_GLOW = '#34e3a4';
+const loader = new LithaCoffeeLoader({ dismissible: true, soundToggle: true });
+let timers = [];
+const clear = () => { timers.forEach(clearInterval); timers.forEach(clearTimeout); timers = []; };
+
+function options() {
+  const colors = {};
+  if ($('green').value !== DEFAULT_GREEN) colors.green = $('green').value;
+  if ($('glow').value !== DEFAULT_GLOW) colors.glow = $('glow').value;
+  const messages = $('msgs').value.split('\n').map((s) => s.trim()).filter(Boolean);
+  const o = { drink: $('drink').value, sound: $('sound').checked, colors, dismissible: true, soundToggle: true };
+  if (messages.length) o.messages = messages;
+  return o;
+}
+
+function showCode() {
+  const { dismissible, soundToggle, ...shown } = options();
+  if (!Object.keys(shown.colors).length) delete shown.colors;
+  if (!shown.sound) delete shown.sound;
+  $('code').textContent = 'const loader = new LithaCoffeeLoader(' + JSON.stringify(shown, null, 2) + ');';
+}
+['drink', 'green', 'glow', 'msgs', 'sound'].forEach((id) => $(id).addEventListener('input', showCode));
+showCode();
+
+function begin() {
+  clear();
+  $('slider').disabled = true;
+  loader.start(options());
+}
+
+$('hero-go').addEventListener('click', () => $('go-indet').click());
+$('go-indet').addEventListener('click', () => {
+  begin();
+  timers.push(setTimeout(() => loader.stop(), 6000));
+});
+$('go-reel').addEventListener('click', () => {
+  begin();
+  let p = 0;
+  timers.push(setInterval(() => {
+    p = Math.min(100, p + Math.random() * 9 + 2);
+    loader.setProgress(p);
+    if (p >= 100) clear();
+  }, 450));
+});
+$('go-manuel').addEventListener('click', () => {
+  begin();
+  $('slider').disabled = false;
+  $('slider').value = 0;
+  $('val').textContent = '0';
+});
+$('slider').addEventListener('input', (e) => {
+  $('val').textContent = e.target.value;
+  loader.setProgress(Number(e.target.value));
+});
+$('stop').addEventListener('click', () => { clear(); loader.stop(); });
+loader.addEventListener('close', () => { clear(); $('slider').disabled = true; });
+</script>
+</body>
+</html>
+
